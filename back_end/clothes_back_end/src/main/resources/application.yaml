@@ -1,0 +1,44 @@
+spring:
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/DB1?CreateDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root  # 替换为你的MySQL用户名
+    password: 123456  # 替换为你的MySQL密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA配置（自动建表、日志打印）
+  jpa:
+    hibernate:
+      ddl-auto: update  # 首次运行用create，后续用update（避免删表）
+    show-sql: true  # 打印SQL语句
+    properties:
+      hibernate:
+        format_sql: true  # 格式化SQL
+    open-in-view: false  # 关闭JPA默认的OpenSessionInView
+
+  # 图片上传配置
+  servlet:
+    multipart:
+      max-file-size: 20MB  # 单文件最大20MB
+      max-request-size: 50MB  # 单次请求最大50MB
+
+# 自定义配置：图片存储路径
+upload:
+  base-path: ./src/main/resources/static/uploads/  # 本地存储路径
+  allow-types: png,jpg,jpeg,webp # 允许的图片格式
+  access-path: /static/uploads/  # 前端访问图片的基础路径
+
+# 服务器配置
+server:
+  port: 8080  # 后端端口（可修改）
+  servlet:
+    context-path: /api  # 接口统一前缀（访问接口需加/api）
+
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /api-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
